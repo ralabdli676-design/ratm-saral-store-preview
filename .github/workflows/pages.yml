@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   deploy:
     environment:
@@ -21,7 +21,7 @@ jobs:
       - name: Extract preview
         run: |
           mkdir -p extracted _site
-          unzip -o saral-store-preview-v3.zip -d extracted
+          unzip -o saral-store-preview-v4.zip -d extracted
           index_file=$(find extracted -maxdepth 3 -name index.html | head -n 1)
           test -n "$index_file"
           site_dir=$(dirname "$index_file")
